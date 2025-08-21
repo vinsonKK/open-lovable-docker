@@ -1,0 +1,83 @@
+# 依赖目录
+node_modules
+npm-debug.log*
+.npm
+.pnpm-debug.log*
+
+# Next.js构建缓存和输出
+.next/
+out/
+
+# 生产构建文件夹
+build
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 日志文件
+*.log
+
+# 运行时数据
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# 覆盖率目录
+coverage
+*.lcov
+
+# 临时文件
+.tmp
+tmp
+
+# IDE和编辑器文件
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS生成的文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Git目录
+.git
+.gitignore
+
+# Docker文件
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# 测试相关
+test-results/
+playwright-report/
+playwright/.cache/
+
+# 文档
+README.md
+docs/
+*.md
+
+# 许可证文件
+LICENSE
+
+# TypeScript配置（构建时需要tsconfig.json用于路径映射）
+# tsconfig.json - 保留，用于@/*路径映射
+.eslintrc.json
+# eslint.config.mjs - 保留，用于构建时检查
+
+# 其他配置文件
+.prettierrc
+.editorconfig

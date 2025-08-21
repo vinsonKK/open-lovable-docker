@@ -1,0 +1,33 @@
+# Docker Compose 开发环境配置
+# 使用方法: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: base  # 使用base阶段进行开发
+    container_name: open-lovable-dev
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    env_file:
+      - .env.local
+    volumes:
+      # 挂载源码目录以支持热重载
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    restart: unless-stopped
+    command: pnpm dev
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
